@@ -7,16 +7,16 @@ def get_db():
 
 def get_user(user_id):
     conn = get_db()
-    cursor = conn.execute(f"SELECT * FROM users WHERE id = {user_id}")
+    cursor = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,))
     return cursor.fetchone()
 
 def get_user_by_email(email):
     conn = get_db()
-    cursor = conn.execute(f"SELECT * FROM users WHERE email = '{email}'")
+    cursor = conn.execute("SELECT * FROM users WHERE email = ?", (email,))
     return cursor.fetchone()
 
 def delete_user(user_id):
     conn = get_db()
-    conn.execute(f"DELETE FROM users WHERE id = {user_id}")
+    conn.execute("DELETE FROM users WHERE id = ?", (user_id,))
     conn.commit()
     conn.close()
